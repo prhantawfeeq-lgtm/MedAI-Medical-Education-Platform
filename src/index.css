@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --medai-navy: #0A1F44;
+    --medai-navy-soft: #132F63;
+    --medai-cyan: #06B6D4;
+    --medai-cyan-deep: #0E7490;
+    --medai-surface: #F8FAFC;
+  }
+
+  html {
+    font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #F8FAFC;
+    color: #0A1F44;
+  }
+}
+
+.font-medical-en {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.font-code {
+  font-family: 'IBM Plex Mono', monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media print {
+  header,
+  aside,
+  nav,
+  form,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0A1F44 !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}

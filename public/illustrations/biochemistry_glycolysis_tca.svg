@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720">
+  <rect width="960" height="720" fill="#FFFFFF" />
+  <rect x="24" y="24" width="912" height="672" rx="24" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2" />
+
+  <!-- Cytosol Zone -->
+  <rect x="48" y="48" width="400" height="624" rx="20" fill="#ECFEFF" fill-opacity="0.55" stroke="#06B6D4" stroke-width="2" stroke-dasharray="8 6" />
+  <text x="248" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#0E7490">Cytosol · Glycolysis (Anaerobic / Aerobic)</text>
+
+  <!-- Mitochondrion Zone -->
+  <rect x="476" y="48" width="436" height="624" rx="36" fill="#EFF6FF" stroke="#0A1F44" stroke-width="3" />
+  <rect x="494" y="66" width="400" height="588" rx="28" fill="#FFFFFF" stroke="#06B6D4" stroke-width="1.5" />
+  <text x="694" y="102" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#0A1F44">Mitochondrial Matrix · TCA Cycle &amp; ETC</text>
+
+  <!-- Glycolysis Nodes -->
+  <rect x="148" y="118" width="200" height="46" rx="12" fill="#0A1F44" />
+  <text x="248" y="146" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Glucose (6C)</text>
+
+  <line x1="248" y1="164" x2="248" y2="212" stroke="#0E7490" stroke-width="3" />
+  <polygon points="248,218 242,206 254,206" fill="#0E7490" />
+  <text x="262" y="195" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#0E7490">Hexokinase / Glucokinase (-1 ATP)</text>
+
+  <rect x="138" y="218" width="220" height="46" rx="12" fill="#FFFFFF" stroke="#0A1F44" stroke-width="2" />
+  <text x="248" y="246" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#0A1F44">Fructose-6-Phosphate</text>
+
+  <line x1="248" y1="264" x2="248" y2="318" stroke="#DC2626" stroke-width="3.5" />
+  <polygon points="248,324 242,312 254,312" fill="#DC2626" />
+  <text x="262" y="294" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#DC2626">PFK-1 (Rate-Limiting Step)</text>
+  <text x="262" y="310" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#475569">+ AMP, F2,6BP | - ATP, Citrate</text>
+
+  <rect x="128" y="324" width="240" height="46" rx="12" fill="#FFFFFF" stroke="#0A1F44" stroke-width="2" />
+  <text x="248" y="352" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#0A1F44">Fructose-1,6-Bisphosphate</text>
+
+  <line x1="248" y1="370" x2="248" y2="424" stroke="#0E7490" stroke-width="3" />
+  <polygon points="248,430 242,418 254,418" fill="#0E7490" />
+  <text x="262" y="405" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#0E7490">+2 NADH &amp; +4 ATP (Substrate-level)</text>
+
+  <rect x="138" y="430" width="220" height="46" rx="12" fill="#FFFFFF" stroke="#0A1F44" stroke-width="2" />
+  <text x="248" y="458" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#0A1F44">Phosphoenolpyruvate (PEP)</text>
+
+  <line x1="248" y1="476" x2="248" y2="532" stroke="#0E7490" stroke-width="3" />
+  <polygon points="248,538 242,526 254,526" fill="#0E7490" />
+  <text x="262" y="510" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0E7490">Pyruvate Kinase</text>
+
+  <rect x="148" y="538" width="200" height="48" rx="12" fill="#06B6D4" />
+  <text x="248" y="567" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#0A1F44">2 × Pyruvate (3C)</text>
+
+  <!-- Anaerobic Lactate -->
+  <line x1="148" y1="562" x2="96" y2="562" stroke="#64748B" stroke-width="2.5" stroke-dasharray="4 4" />
+  <text x="108" y="612" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#475569">Lactate (LDH)</text>
+
+  <!-- Link to Mitochondria -->
+  <line x1="348" y1="562" x2="546" y2="562" stroke="#0A1F44" stroke-width="3.5" />
+  <polygon points="554,562 542,556 542,568" fill="#0A1F44" />
+  <text x="454" y="548" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0A1F44">PDH Complex</text>
+
+  <!-- Acetyl-CoA -->
+  <rect x="556" y="538" width="276" height="48" rx="12" fill="#0A1F44" />
+  <text x="694" y="567" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#22D3EE">Acetyl-CoA (2C) + NADH</text>
+
+  <!-- TCA Cycle Circle -->
+  <circle cx="694" cy="340" r="126" fill="#F8FAFC" stroke="#06B6D4" stroke-width="6" />
+  <text x="694" y="330" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="800" fill="#0A1F44">Krebs / TCA Cycle</text>
+  <text x="694" y="354" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#0E7490">3 NADH · 1 FADH2 · 1 GTP</text>
+  <text x="694" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">2 CO2 Released / Turn</text>
+
+  <!-- TCA Labels -->
+  <rect x="634" y="188" width="120" height="34" rx="10" fill="#0A1F44" />
+  <text x="694" y="210" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Citrate (6C)</text>
+
+  <rect x="782" y="322" width="102" height="36" rx="10" fill="#FFFFFF" stroke="#0A1F44" stroke-width="1.5" />
+  <text x="833" y="344" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#0A1F44">α-Ketoglutarate</text>
+
+  <rect x="512" y="322" width="110" height="36" rx="10" fill="#FFFFFF" stroke="#0A1F44" stroke-width="1.5" />
+  <text x="567" y="344" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#0A1F44">Oxaloacetate</text>
+
+  <line x1="694" y1="538" x2="694" y2="472" stroke="#0A1F44" stroke-width="3" />
+  <polygon points="694,466 688,478 700,478" fill="#0A1F44" />
+
+  <!-- ETC / Oxidative Phosphorylation Bar -->
+  <rect x="526" y="608" width="336" height="38" rx="10" fill="#0E7490" />
+  <text x="694" y="632" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Electron Transport Chain → ~30-32 ATP / Glucose</text>
+</svg>

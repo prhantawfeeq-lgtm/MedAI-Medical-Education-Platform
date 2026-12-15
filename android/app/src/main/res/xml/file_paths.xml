@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="medai_exports" path="medai_exports/" />
+    <files-path name="medai_offline_vault" path="medai_offline_vault/" />
+    <cache-path name="medai_cache" path="." />
+</paths>

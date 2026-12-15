@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.MedAI" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/ic_medai_splash</item>
+        <item name="android:statusBarColor">#0A1F44</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+    </style>
+</resources>

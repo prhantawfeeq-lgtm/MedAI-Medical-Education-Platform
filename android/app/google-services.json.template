@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "538147752148",
+    "project_id": "root-triumph-b91ww",
+    "storage_bucket": "root-triumph-b91ww.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:538147752148:android:REPLACE_WITH_FIREBASE_ANDROID_APP_ID",
+        "android_client_info": {
+          "package_name": "com.medai.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "538147752148-ai72s8oaspra694bhe3d8hrm2o2iph8k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "REPLACE_WITH_ANDROID_FIREBASE_API_KEY_AFTER_REGISTERING_SHA1"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "538147752148-ai72s8oaspra694bhe3d8hrm2o2iph8k.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

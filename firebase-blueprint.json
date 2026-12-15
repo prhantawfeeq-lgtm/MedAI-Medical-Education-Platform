@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "UserMemoryProfile": {
+      "title": "UserMemoryProfile",
+      "description": "User consent, Smart Memory preferences, notification frequency, quiet hours, and preferred medical subjects.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "consentToLearningHistory": { "type": "boolean" },
+        "notificationsPaused": { "type": "boolean" },
+        "notificationFrequencyHours": { "type": "integer" },
+        "quietHoursStart": { "type": "integer" },
+        "quietHoursEnd": { "type": "integer" },
+        "preferredSubjects": { "type": "array" },
+        "defaultIntervalDays": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "consentToLearningHistory",
+        "notificationsPaused",
+        "notificationFrequencyHours",
+        "quietHoursStart",
+        "quietHoursEnd",
+        "preferredSubjects",
+        "defaultIntervalDays",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LearningHistoryItem": {
+      "title": "LearningHistoryItem",
+      "description": "Saved medical learning topic with full explanation, Clinical Connection scenario, and spaced repetition schedule.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topicTitleArabic": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "topicTitleEnglish": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "sourceFeature": { "type": "string", "enum": ["tutor", "pdf", "image", "mcq", "summarizer", "voice"] },
+        "summaryFactArabic": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "fullExplanationArabic": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "clinicalScenarioArabic": { "type": "string", "maxLength": 4000 },
+        "questionText": { "type": "string", "maxLength": 1000 },
+        "reviewEnabled": { "type": "boolean" },
+        "intervalDays": { "type": "integer" },
+        "easeFactor": { "type": "number" },
+        "repetitions": { "type": "integer" },
+        "nextReviewAt": { "type": "integer" },
+        "lastReviewedAt": { "type": "integer" },
+        "mastered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "topicTitleArabic",
+        "topicTitleEnglish",
+        "subject",
+        "sourceFeature",
+        "summaryFactArabic",
+        "fullExplanationArabic",
+        "clinicalScenarioArabic",
+        "intervalDays",
+        "easeFactor",
+        "repetitions",
+        "nextReviewAt",
+        "lastReviewedAt",
+        "mastered",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SmartNotificationItem": {
+      "title": "SmartNotificationItem",
+      "description": "Personalized educational notification or Clinical Connection prompt generated from studied topics or related interests.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["spaced_review", "recommended_fact", "clinical_connection"] },
+        "topicId": { "type": "string", "maxLength": 128 },
+        "titleArabic": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "titleEnglish": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "factPreviewArabic": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "fullExplanationArabic": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "clinicalScenarioArabic": { "type": "string", "maxLength": 4000 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "read": { "type": "boolean" },
+        "scheduledFor": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "type",
+        "topicId",
+        "titleArabic",
+        "titleEnglish",
+        "factPreviewArabic",
+        "fullExplanationArabic",
+        "clinicalScenarioArabic",
+        "subject",
+        "read",
+        "scheduledFor",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FlashcardItem": {
+      "title": "FlashcardItem",
+      "description": "User medical revision flashcard stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "frontArabic": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "frontEnglishTerm": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "backArabic": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "hintArabic": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "mastered": { "type": "boolean" },
+        "reviewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "frontArabic",
+        "frontEnglishTerm",
+        "backArabic",
+        "hintArabic",
+        "category",
+        "mastered",
+        "reviewCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserMemoryProfile" },
+      "description": "User Smart Memory consent and notification preferences."
+    },
+    "/users/{userId}/learningHistory/{topicId}": {
+      "schema": { "$ref": "#/entities/LearningHistoryItem" },
+      "description": "User-owned studied medical topics and spaced-repetition schedule."
+    },
+    "/users/{userId}/smartNotifications/{notifId}": {
+      "schema": { "$ref": "#/entities/SmartNotificationItem" },
+      "description": "User-owned educational notifications and clinical connection prompts."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/FlashcardItem" },
+      "description": "User-owned medical revision flashcards."
+    }
+  }
+}
