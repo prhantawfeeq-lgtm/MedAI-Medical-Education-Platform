@@ -1,0 +1,309 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isSignedIn()
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true;
+    }
+
+    function parentUserExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+        'uid',
+        'displayName',
+        'consentToLearningHistory',
+        'notificationsPaused',
+        'notificationFrequencyHours',
+        'quietHoursStart',
+        'quietHoursEnd',
+        'preferredSubjects',
+        'defaultIntervalDays',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'displayName',
+        'consentToLearningHistory',
+        'notificationsPaused',
+        'notificationFrequencyHours',
+        'quietHoursStart',
+        'quietHoursEnd',
+        'preferredSubjects',
+        'defaultIntervalDays',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.uid is string && data.uid == userId && data.uid == request.auth.uid && data.uid.size() <= 128
+      && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+      && data.consentToLearningHistory is bool
+      && data.notificationsPaused is bool
+      && data.notificationFrequencyHours is int && data.notificationFrequencyHours >= 1 && data.notificationFrequencyHours <= 168
+      && data.quietHoursStart is int && data.quietHoursStart >= 0 && data.quietHoursStart <= 23
+      && data.quietHoursEnd is int && data.quietHoursEnd >= 0 && data.quietHoursEnd <= 23
+      && data.preferredSubjects is list && data.preferredSubjects.size() <= 15
+      && (data.preferredSubjects.size() == 0 || (data.preferredSubjects[0] is string && data.preferredSubjects[0].size() <= 80))
+      && data.defaultIntervalDays is int && data.defaultIntervalDays >= 1 && data.defaultIntervalDays <= 30;
+    }
+
+    function isValidLearningHistoryItem(data, userId) {
+      return data.keys().hasAll([
+        'uid',
+        'topicTitleArabic',
+        'topicTitleEnglish',
+        'subject',
+        'sourceFeature',
+        'summaryFactArabic',
+        'fullExplanationArabic',
+        'clinicalScenarioArabic',
+        'intervalDays',
+        'easeFactor',
+        'repetitions',
+        'nextReviewAt',
+        'lastReviewedAt',
+        'mastered',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'topicTitleArabic',
+        'topicTitleEnglish',
+        'subject',
+        'sourceFeature',
+        'summaryFactArabic',
+        'fullExplanationArabic',
+        'clinicalScenarioArabic',
+        'questionText',
+        'reviewEnabled',
+        'intervalDays',
+        'easeFactor',
+        'repetitions',
+        'nextReviewAt',
+        'lastReviewedAt',
+        'mastered',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.uid is string && data.uid == userId && data.uid == request.auth.uid && data.uid.size() <= 128
+      && data.topicTitleArabic is string && data.topicTitleArabic.size() >= 1 && data.topicTitleArabic.size() <= 240
+      && data.topicTitleEnglish is string && data.topicTitleEnglish.size() >= 1 && data.topicTitleEnglish.size() <= 200
+      && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 100
+      && data.sourceFeature is string && data.sourceFeature in ['tutor', 'pdf', 'image', 'mcq', 'summarizer', 'voice']
+      && data.summaryFactArabic is string && data.summaryFactArabic.size() >= 1 && data.summaryFactArabic.size() <= 1500
+      && data.fullExplanationArabic is string && data.fullExplanationArabic.size() >= 1 && data.fullExplanationArabic.size() <= 8000
+      && data.clinicalScenarioArabic is string && data.clinicalScenarioArabic.size() <= 4000
+      && (!('questionText' in data) || (data.questionText is string && data.questionText.size() <= 1000))
+      && (!('reviewEnabled' in data) || data.reviewEnabled is bool)
+      && data.intervalDays is int && data.intervalDays >= 1 && data.intervalDays <= 365
+      && data.easeFactor is number && data.easeFactor >= 1.0 && data.easeFactor <= 4.0
+      && data.repetitions is int && data.repetitions >= 0 && data.repetitions <= 1000
+      && data.nextReviewAt is int && data.nextReviewAt >= 0
+      && data.lastReviewedAt is int && data.lastReviewedAt >= 0
+      && data.mastered is bool;
+    }
+
+    function isValidSmartNotification(data, userId) {
+      return data.keys().hasAll([
+        'uid',
+        'type',
+        'topicId',
+        'titleArabic',
+        'titleEnglish',
+        'factPreviewArabic',
+        'fullExplanationArabic',
+        'clinicalScenarioArabic',
+        'subject',
+        'read',
+        'scheduledFor',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'type',
+        'topicId',
+        'titleArabic',
+        'titleEnglish',
+        'factPreviewArabic',
+        'fullExplanationArabic',
+        'clinicalScenarioArabic',
+        'subject',
+        'read',
+        'scheduledFor',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.uid is string && data.uid == userId && data.uid == request.auth.uid && data.uid.size() <= 128
+      && data.type is string && data.type in ['spaced_review', 'recommended_fact', 'clinical_connection']
+      && data.topicId is string && data.topicId.size() <= 128
+      && data.titleArabic is string && data.titleArabic.size() >= 1 && data.titleArabic.size() <= 240
+      && data.titleEnglish is string && data.titleEnglish.size() >= 1 && data.titleEnglish.size() <= 200
+      && data.factPreviewArabic is string && data.factPreviewArabic.size() >= 1 && data.factPreviewArabic.size() <= 600
+      && data.fullExplanationArabic is string && data.fullExplanationArabic.size() >= 1 && data.fullExplanationArabic.size() <= 8000
+      && data.clinicalScenarioArabic is string && data.clinicalScenarioArabic.size() <= 4000
+      && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 100
+      && data.read is bool
+      && data.scheduledFor is int && data.scheduledFor >= 0;
+    }
+
+    function isValidFlashcard(data, userId) {
+      return data.keys().hasAll([
+        'uid',
+        'frontArabic',
+        'frontEnglishTerm',
+        'backArabic',
+        'hintArabic',
+        'category',
+        'mastered',
+        'reviewCount',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'frontArabic',
+        'frontEnglishTerm',
+        'backArabic',
+        'hintArabic',
+        'category',
+        'mastered',
+        'reviewCount',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.uid is string && data.uid == userId && data.uid == request.auth.uid && data.uid.size() <= 128
+      && data.frontArabic is string && data.frontArabic.size() >= 1 && data.frontArabic.size() <= 600
+      && data.frontEnglishTerm is string && data.frontEnglishTerm.size() >= 1 && data.frontEnglishTerm.size() <= 200
+      && data.backArabic is string && data.backArabic.size() >= 1 && data.backArabic.size() <= 4000
+      && data.hintArabic is string && data.hintArabic.size() <= 500
+      && data.category is string && data.category.size() >= 1 && data.category.size() <= 100
+      && data.mastered is bool
+      && data.reviewCount is int && data.reviewCount >= 0 && data.reviewCount <= 10000;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'consentToLearningHistory',
+          'notificationsPaused',
+          'notificationFrequencyHours',
+          'quietHoursStart',
+          'quietHoursEnd',
+          'preferredSubjects',
+          'defaultIntervalDays',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isVerifiedOwner(userId);
+
+      match /learningHistory/{topicId} {
+        allow get: if isValidId(userId) && isValidId(topicId) && isVerifiedOwner(userId);
+        allow list: if isVerifiedOwner(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(topicId)
+          && isVerifiedOwner(userId)
+          && isValidLearningHistoryItem(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+        allow update: if isValidId(userId) && isValidId(topicId)
+          && isVerifiedOwner(userId)
+          && isValidLearningHistoryItem(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'intervalDays',
+            'easeFactor',
+            'repetitions',
+            'nextReviewAt',
+            'lastReviewedAt',
+            'mastered',
+            'reviewEnabled',
+            'subject',
+            'clinicalScenarioArabic',
+            'updatedAt'
+          ])
+          && parentUserExists(userId);
+        allow delete: if isValidId(userId) && isValidId(topicId) && isVerifiedOwner(userId);
+      }
+
+      match /smartNotifications/{notifId} {
+        allow get: if isValidId(userId) && isValidId(notifId) && isVerifiedOwner(userId);
+        allow list: if isVerifiedOwner(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(notifId)
+          && isVerifiedOwner(userId)
+          && isValidSmartNotification(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+        allow update: if isValidId(userId) && isValidId(notifId)
+          && isVerifiedOwner(userId)
+          && isValidSmartNotification(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['read', 'updatedAt'])
+          && parentUserExists(userId);
+        allow delete: if isValidId(userId) && isValidId(notifId) && isVerifiedOwner(userId);
+      }
+
+      match /flashcards/{cardId} {
+        allow get: if isValidId(userId) && isValidId(cardId) && isVerifiedOwner(userId);
+        allow list: if isVerifiedOwner(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(cardId)
+          && isVerifiedOwner(userId)
+          && isValidFlashcard(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+        allow update: if isValidId(userId) && isValidId(cardId)
+          && isVerifiedOwner(userId)
+          && isValidFlashcard(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['mastered', 'reviewCount', 'updatedAt'])
+          && parentUserExists(userId);
+        allow delete: if isValidId(userId) && isValidId(cardId) && isVerifiedOwner(userId);
+      }
+    }
+  }
+}
